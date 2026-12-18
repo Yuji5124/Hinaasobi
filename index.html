@@ -841,12 +841,13 @@ button.stack{background:repeating-linear-gradient(0deg,#ffd67060 0 2.2em,transpa
 /* Playroom. The room and the positions in room-art.js scale together. */
 #game.myRoom{background:linear-gradient(#a8eff0,#e5fff5 43%,#ffd9a8 90%)}
 #game.myRoom:before{display:none}
-.myRoom .panel{font-size:min(1vw,1.418vh);width:96em;margin-top:8.8em;padding:0;background:none;box-shadow:none;border:none;border-radius:0;position:static;animation:none}
-.roomHeading{position:absolute;top:2.5%;color:#824822;font-size:3.65em;line-height:1.7;left:50%;transform:translateX(-50%);text-shadow:0 .07em white;white-space:nowrap}
+.myRoom .panel{font-size:min(1vw,1.36vh);width:96em;margin-top:8.8em;padding:0;background:none;box-shadow:none;border:none;border-radius:0;position:static;animation:none}
+.myRoom .panel{font-size:min(1vw,calc((100dvh - env(safe-area-inset-bottom)) / 73.5))}
+.roomHeading{position:absolute;top:max(3%,env(safe-area-inset-top));color:#824822;font-size:3.65em;line-height:1.7;left:50%;transform:translateX(-50%);text-shadow:0 .07em white;white-space:nowrap}
 #nursery{--wall:#ffe4ae;--drape:#26baa8;--mat:#83dcd2;position:relative;width:100%;aspect-ratio:1000/440;border-radius:3em;box-shadow:0 0 0 .45em white,0 .86em #dc995e,0 1em 2em #ab642a36;overflow:hidden}
 #nursery[data-mode=wear]{--wall:#ffdad9;--drape:#ae89db;--mat:#f5a2bc}
 #nursery[data-mode=decor]{--wall:#ccf3ee;--drape:#ef889c;--mat:#8cbddd}
-.dollhouse{width:100%;height:100%;pointer-events:none}
+.dollhouse{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .roomCloud{animation:drift8 9s ease-in-out alternate infinite}
 @keyframes drift8{to{transform:translateX(-32px)}}
 #bond,#choosePal{height:2.24em;width:11.3em;position:absolute;top:1.8%;border:.14em solid white;background:#fff9e8;border-radius:2em;font-size:2.24em;box-shadow:0 .15em #c5865782;display:flex;align-items:center;justify-content:center;gap:.24em}
@@ -854,7 +855,8 @@ button.stack{background:repeating-linear-gradient(0deg,#ffd67060 0 2.2em,transpa
 #choosePal img{height:1.78em;width:1.78em}
 #bond{right:3%;gap:.06em}
 #bond span{margin-right:.26em;font-size:.9em}
-#bond i{font-style:normal;color:#e8dac1;font-size:1.15em}
+#bond i{display:block;flex:none;width:1.08em;height:1.08em;color:#e8dac1}
+#bond svg{display:block;width:100%;height:100%;fill:currentColor}
 #bond .fullHeart{color:#fa4270;animation:hello8 .46s ease-out}
 #pal,.petShadow{position:absolute;left:50%;bottom:9.8%;transform:translateX(-50%)}
 #pal{width:30%;height:80%;overflow:visible;color:inherit;opacity:1;touch-action:manipulation}
@@ -899,8 +901,8 @@ button.display img{animation:hello8 .45s ease-out}
 .roomTools,#drawer,.hangerTabs,.outfits{display:flex;align-items:center;justify-content:center;gap:.9em}
 .roomTools{height:8.74em;justify-content:space-between;padding-top:.5em}
 .roomTab,#drawer button,#repeatRoom,#albumRoom,.hangerTabs button{border-radius:1.5em;gap:.23em;background:#fffaf0;box-shadow:0 .17em #daa065;color:#854924;border:.13em solid white;font-size:2.26em;line-height:1.3}
-.roomTab{width:7em;height:2.55em}
-.roomTab img,#albumRoom img{width:1.7em;height:1.7em}
+.roomTab{display:grid;grid-template-columns:1.7em 1fr;align-items:center;width:7em;height:2.55em;padding-inline:.34em;white-space:nowrap}
+.roomTab img,#albumRoom img{display:block;flex:none;width:1.7em;height:1.7em}
 #roomTip{font-size:2em;flex:1;color:#774122}
 #repeatRoom{flex:none;width:2.2em;height:2.2em}
 #drawer{background:#fff8e8;border:.35em solid white;border-radius:2.35em;height:10.7em;padding:.48em 1em;box-shadow:0 .37em #d79b6a}
@@ -908,7 +910,7 @@ button.display img{animation:hello8 .45s ease-out}
 #drawer button[data-care]{width:8em;flex-direction:column;gap:0}
 #drawer button[data-care]:nth-child(even){background:#d6f7ee;box-shadow:0 .17em #74cbb0}
 #drawer button[data-care]:last-child{background:#eee2ff;box-shadow:0 .17em #b695e2}
-#drawer button[data-care] img{width:2.6em;height:2.5em}
+#drawer button[data-care] img{display:block;flex:none;width:2.6em;height:2.44em}
 #drawer button[data-wear],#drawer button[data-decor]{width:4.52em;padding:.18em}
 #drawer button small{position:absolute;right:-.21em;bottom:-.24em;background:#ffe575;border:.1em solid white;color:#9b4f10;border-radius:1em;min-width:1.5em;display:flex;align-items:center;justify-content:center}
 #drawer button small img{width:1.23em;height:1.23em}
@@ -929,7 +931,7 @@ button.display img{animation:hello8 .45s ease-out}
 .petGrid button small{position:absolute;top:.2em;right:.2em;border-radius:.7em;color:#bb2c59;background:#fff9ee;font-size:.75em;padding:0 .24em}
 .done .cheer{width:4.7em;height:5em;right:-4.1em}
 @media(orientation:portrait){
- .myRoom .panel{font-size:min(1vw,.78vh);margin-top:9em;position:relative}
+ .myRoom .panel{font-size:min(1vw,.78vh);font-size:min(1vw,.78dvh);margin-top:9em;position:relative}
  .roomHeading{position:static;transform:none;margin:0 auto .32em;font-size:4.6em}
  #nursery{aspect-ratio:1000/565}
  #pal{height:74%;width:34%}
@@ -953,11 +955,25 @@ button.display img{animation:hello8 .45s ease-out}
 
 /* The sky, title and two banks of activities form a single landscape. */
 .homeLinks{display:contents}
-.home #roomGate,.home #mapGate,.home #changePage{position:absolute;top:max(2.15%,env(safe-area-inset-top));height:2.92em;min-height:0;font-size:calc(1.86 * var(--u));white-space:nowrap;transform:translateX(-50%);z-index:4;border-radius:3em;border:.18em solid white;text-shadow:0 .07em #74472555;gap:.17em;color:white;padding:0 .65em}
-.home #roomGate{background:linear-gradient(#f877a1,#dc3766);box-shadow:inset 0 -.14em #b22155,0 .19em #a23352;left:69.7%;width:6.74em}
-.home #mapGate{left:33.7%;width:9.7em}
-.home #changePage{left:53%;width:9.5em}
-#roomGate img{width:1.9em;height:1.9em}
+.home #roomGate,.home #mapGate,.home #changePage{min-height:0;font-size:calc(1.86 * var(--u));white-space:nowrap;z-index:4;border-radius:3em;border:.18em solid white;text-shadow:0 .07em #74472555;gap:.17em;color:white;padding:0 .65em}
+.home #roomGate{background:linear-gradient(#f877a1,#dc3766);box-shadow:inset 0 -.14em #b22155,0 .19em #a23352;width:6.74em}
+.home #mapGate{width:9.7em}
+.home #changePage{width:9.5em}
+#roomGate img{display:block;flex:none;width:1.84em;height:1.84em}
+#roomGate span{line-height:1.3}
+@media(orientation:landscape){
+ /* Align the navigation and the outer buttons on the same centre line. */
+ .home,.myRoom{--bar-height:max(47.25px,calc(2.25 * 2.65 * var(--u)))}
+ .home header,.homeLinks{position:absolute;top:max(2.15%,env(safe-area-inset-top));height:var(--bar-height)}
+ .homeLinks{left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:calc(1.35 * var(--u))}
+ .homeLinks :is(#changePage,#roomGate,#mapGate){position:static;transform:none;height:100%;flex:none}
+ .myRoom .roomHeading{height:var(--bar-height);display:flex;align-items:center}
+}
+@supports(height:100dvh){
+ @media(orientation:landscape){
+  .home,.myRoom{--u:min(1vw,1.5dvh)}
+ }
+}
 .home #medals.many i{display:none}
 .home #medals.many{padding-right:.6em}
 .home h1,.titleSky{top:12.5%;pointer-events:none}
@@ -981,16 +997,13 @@ button.display img{animation:hello8 .45s ease-out}
 .home #freshGate img{animation:twinkling 1.5s ease-in-out infinite alternate}
 @media(orientation:landscape) and (min-aspect-ratio:17/10){
  .home h1,.titleSky{top:11.6%}
- .home #mapGate{left:calc(50% - 9.8em)}
- .home #roomGate{left:calc(50% + 10em)}
- .home #changePage{left:50%}
 }
 @media(orientation:portrait){
  .home h1{font-size:min(11.8vw,9vh);top:12.3%}
  .titleSky{width:min(84vw,63vh);top:12.3%}
  .kite,.skyGuest{display:none}
  .home #changePage{position:absolute;font-size:min(3.32vw,1.75vh);top:auto;bottom:2%;width:14em;left:calc(50% + .29em);height:4.25em;transform:none;border-radius:1.51em}
- .home #mapGate,.home #roomGate,#freshGate{font-size:min(3.35vw,2.1vh);height:2.59em;top:41.5%;transform:translateX(-50%);border-radius:2em}
+ .home #mapGate,.home #roomGate,#freshGate{position:absolute;font-size:min(3.35vw,2.1vh);height:2.59em;top:41.5%;transform:translateX(-50%);border-radius:2em}
  .home #mapGate{left:calc(50% - 8.7em)}
  .home #roomGate{left:calc(50% + .2em)}
  #freshGate{left:calc(50% + 8.5em);width:8.6em}
@@ -6145,7 +6158,8 @@ const playroom=(()=>{
     function status(){
       const filled=pet.points===limit?3:pet.points%3;
       stage.style.setProperty('--growth',.87+.0325*(level(pet)-1));
-      $('bond').innerHTML='<span>なかよし '+level(pet)+'</span>'+[0,1,2].map(i=>'<i class="'+(i<filled?'fullHeart':'')+'">♥</i>').join('');
+      $('bond').setAttribute('aria-label','なかよし '+level(pet)+'、はーと '+filled+'こ');
+      $('bond').innerHTML='<span>なかよし '+level(pet)+'</span>'+[0,1,2].map(i=>'<i class="'+(i<filled?'fullHeart':'')+'"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30C-10 11 6 -4 16 7C26 -4 42 11 16 30Z"/></svg></i>').join('');
     }
     function animate(action,icon){
       clearTimeout(timer);
@@ -6429,10 +6443,10 @@ function home(){
   });
   show('home',titleSky()+friendsArt+'<h1 aria-label="ひなあそび２">'+title+'<b>２</b></h1>'+
     '<div class="games">'+tiles.join('')+'</div>'+
-    '<div class="homeLinks"><button id="roomGate">'+img(435)+'おへや</button>'+
-    '<button id="freshGate">'+img(344)+'ごっこあそび</button>'+
-    '<button id="mapGate">'+img(254)+'まなびの ちず</button></div>'+
-    '<button id="changePage">' +(atPark?'‹ もとの あそび':'もっと あそぶ ›')+'</button>');
+    '<div class="homeLinks"><button id="mapGate">'+img(254)+'まなびの ちず</button>'+
+    '<button id="changePage">' +(atPark?'‹ もとの あそび':'もっと あそぶ ›')+'</button>'+
+    '<button id="roomGate">'+img(435)+'<span>おへや</span></button></div>'+
+    '<button id="freshGate">'+img(344)+'ごっこあそび</button>');
   $('game').classList.toggle('atPark',atPark);
   $('mapGate').onclick=()=>journey.map();
   $('freshGate').onclick=journey.newGames;
